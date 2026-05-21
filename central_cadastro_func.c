@@ -3,10 +3,13 @@
 #include <ctype.h>
 #include <locale.h>
 
+void minusculo(char str[]);
+void limparBuffer();
+void receber_opcao(int *opt, int min, int max);
 
 typedef struct {
     char id_operador[5];
-    char nome_operador[71];
+    char nome_operador[6];
     char setor_operador[5];
     char nivel_operacional[19];
     char status_operador[10];
@@ -22,39 +25,46 @@ typedef struct{
     char nivel_prioridade_equipamento[6];
 } cadastro_equipamento;
 
-void minusculo(char str[]) {
-    for (int i = 0; str[i] != '\0'; i++) {
-        str[i] = tolower(str[i]);
-    }
-}
-
-void limparBuffer() {
-  int c;
-  while ((c = getchar()) != '\n' && c != EOF);
-}
-
 int main(){
     setlocale(LC_ALL, "portuguese");
 
     cadastro_operador cad_op[50];
     cadastro_equipamento cad_equip;
     int opcao_selecionada, indice_cad_user = 0;
+    int erro;
 
     while (1) {
-        printf("Selecione uma opção: \n 1. Cadastrar operador\n 2. Cadastrar equipamento\n 3. Atualizar cadastro\n 4. Consultar registro\n 5. Gerar relatório operacional");
-        scanf("%1d", &opcao_selecionada);
+        printf(
+            "Selecione uma opção: \n"
+            "1. Cadastrar operador\n"
+            "2. Cadastrar equipamento\n"
+            "3. Atualizar cadastro\n"
+            "4. Consultar registro\n"
+            "5. Gerar relatório operacional\n\n"
+            );
+
+        receber_opcao(&opcao_selecionada, 1, 5);
 
         switch (opcao_selecionada) {
             case 1:
-                do{
+                do {
+                    erro = 0;
                     printf("Digite o ID do operador:");
-                    scanf("%s", &cad_op[indice_cad_user].id_operador);
                     limparBuffer();
+                    fgets(cad_op[indice_cad_user].id_operador, 5, stdin);
+                    cad_op[indice_cad_user].id_operador[strcspn(cad_op[indice_cad_user].id_operador, "\n")] = '\0';
 
                     if (strlen(cad_op[indice_cad_user].id_operador) != 4){
                         printf("\nO ID deve possuir 4 dígitos!\n\n");
+                    } else {
+                      for (int i = 0; i < 4; i++) {
+                        if (!isdigit(cad_op[indice_cad_user].id_operador[i])) {
+                          erro = 1;
+                          break;
+                        }
+                      }
                     }
-                } while (strlen(cad_op[indice_cad_user].id_operador) != 4);
+                } while (erro == 1 || strlen(cad_op[indice_cad_user].id_operador) != 4);
 
                 do {
                     printf("Digite o nome do operador:");
@@ -128,4 +138,29 @@ int main(){
     }
 
     return 0;
+}
+
+void receber_opcao(int *opt, int min, int max) {
+    int flag;
+
+    do {
+        printf("Opção: ");
+        flag = scanf("%1d", opt);
+        limparBuffer();
+
+        if (*opt > max || *opt < min) {
+            printf("Opção fora dos limites. Tente novamente.");
+        }
+    } while (flag == 0 || *opt > max || *opt < min);
+}
+
+void minusculo(char str[]) {
+    for (int i = 0; str[i] != '\0'; i++) {
+        str[i] = tolower(str[i]);
+    }
+}
+
+void limparBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
