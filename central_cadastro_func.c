@@ -23,30 +23,35 @@ typedef struct {
 
 typedef struct{
     char id_equipamento[5];
-    char tipo_equipamento[20];
+    //char tipo_equipamento[20];
+    int tipo_equipamento;
     char setor_associado[6];
-    char estado_equipamento[10];
+    //char estado_equipamento[10];
+    int estado_equipamento;
     char id_operador_equipamento[6];
-    char nivel_prioridade_equipamento[6];
+    //char nivel_prioridade_equipamento[6];
+    int nivel_prioridade_equipamento;
 } cadastro_equipamento;
 
 int main(){
     setlocale(LC_ALL, "portuguese");
 
     cadastro_operador cad_op[50];
-    cadastro_equipamento cad_equip;
-    int opcao_selecionada, indice_cad_user = 0;
+    cadastro_equipamento cad_equip[150];
+    int opcao_selecionada, indice_cad_user = 0, indice_cad_equip = 0;
     int erro, flag, final = 0;
     char id_op[5] = "0000";
 
+    system("cls");
     while (final == 0) {
+        
         printf(
-            "Selecione uma opção: \n"
+            "Selecione uma opï¿½ï¿½o: \n"
             "1. Cadastrar operador\n"
             "2. Cadastrar equipamento\n"
             "3. Atualizar cadastro\n"
             "4. Consultar registro\n"
-            "5. Gerar relatório operacional\n"
+            "5. Gerar relatï¿½rio operacional\n"
             "6. Finalizar programa\n\n"
             );
 
@@ -64,16 +69,16 @@ int main(){
                 //     erro = excedeu(cad_op[indice_cad_user].id_operador);
                 //
                 //     if (erro == 1) {
-                //         printf("\nO ID deve possuir 4 dígitos!\n\n");
+                //         printf("\nO ID deve possuir 4 dï¿½gitos!\n\n");
                 //         limparBuffer();
                 //     } else if (strlen(cad_op[indice_cad_user].id_operador) < 4) {
                 //         erro = 1;
-                //         printf("\nO ID deve possuir 4 dígitos!\n\n");
+                //         printf("\nO ID deve possuir 4 dï¿½gitos!\n\n");
                 //     } else {
                 //         for (int i = 0; i < 4; i++) {
                 //             if (!isdigit(cad_op[indice_cad_user].id_operador[i])) {
                 //                 erro = 1;
-                //                 printf("\nO ID deve ser numérico!\n\n");
+                //                 printf("\nO ID deve ser numï¿½rico!\n\n");
                 //                 break;
                 //             }
                 //         }
@@ -87,10 +92,10 @@ int main(){
                     erro = excedeu(cad_op[indice_cad_user].nome_operador);
 
                     if (erro == 1){
-                        printf("Formato de nome inválido!\n\n");
+                        printf("Formato de nome invï¿½lido!\n\n");
                         limparBuffer();
                     } else if (strlen(cad_op[indice_cad_user].nome_operador) < 3) {
-                        printf("Formato de nome inválido!\n\n");
+                        printf("Formato de nome invï¿½lido!\n\n");
                     }
                     
                 } while (erro == 1 || strlen(cad_op[indice_cad_user].nome_operador) < 3);
@@ -110,7 +115,7 @@ int main(){
                                !isalpha(cad_op[indice_cad_user].setor_operador[1]) ||
                                !isdigit(cad_op[indice_cad_user].setor_operador[2]) ||
                                !isdigit(cad_op[indice_cad_user].setor_operador[3])) {
-                        printf("O setor deve conter 2 letras e 2 dígitos em sequência (EX: AA99)!");
+                        printf("O setor deve conter 2 letras e 2 dï¿½gitos em sequï¿½ncia (EX: AA99)!");
                     } else {
                         maiusculo(cad_op[indice_cad_user].setor_operador);
                     }
@@ -121,10 +126,10 @@ int main(){
                         !isdigit(cad_op[indice_cad_user].setor_operador[2]) ||
                         !isdigit(cad_op[indice_cad_user].setor_operador[3]));
 
-                printf("Nível operacional do operador:\n\n"
-                        "1. Básico\n"
-                        "2. Intermediário\n"
-                        "3. Supervisor técnico\n\n");
+                printf("Nï¿½vel operacional do operador:\n\n"
+                        "1. Bï¿½sico\n"
+                        "2. Intermediï¿½rio\n"
+                        "3. Supervisor tï¿½cnico\n\n");
                 
                 receber_opcao(&opcao_selecionada, 1, 3);
 
@@ -141,14 +146,14 @@ int main(){
                 cad_op[indice_cad_user].status_operador = opcao_selecionada;
 
                 do {
-                    printf("\nDigite a quantidade de operações já realizadas pelo operador: ");
+                    printf("\nDigite a quantidade de operaï¿½ï¿½es jï¿½ realizadas pelo operador: ");
                     flag = scanf("%d", &cad_op[indice_cad_user].operacoes_realizadas);
                     limparBuffer();
 
                     if (flag == 0) {
-                        printf("O valor deve ser numérico.\n");
+                        printf("O valor deve ser numï¿½rico.\n");
                     } else if (cad_op[indice_cad_user].operacoes_realizadas < 0) {
-                        printf("O valor não pode ser negativo.\n");
+                        printf("O valor nï¿½o pode ser negativo.\n");
                     }
                 } while (flag == 0 || cad_op[indice_cad_user].operacoes_realizadas < 0);
 
@@ -164,7 +169,98 @@ int main(){
                 }
 
                 break;
+
+
+            // cadastro de equipamento
             case 2:
+                //id do equipamento
+
+                    //tipo de equipamento
+                    printf("\nSelecione o tipo de equipamento: \n\n"
+                        "1. Drone\n"
+                        "2. Camera\n"
+                        "3. Cancela de acesso\n"
+                        "4. Catraca digital\n\n");
+
+                    receber_opcao(&opcao_selecionada, 1, 4);
+                    
+                    cad_equip[indice_cad_equip].tipo_equipamento = opcao_selecionada;
+                    
+
+                //setor associado
+                do {
+                    printf("Digite o setor do equipamento: ");
+                    fgets(cad_equip[indice_cad_equip].setor_associado, 6, stdin);
+
+                    erro = excedeu(cad_equip[indice_cad_equip].setor_associado);
+
+                    if (erro == 1) {
+                        printf("O setor dever conter 4 caracteres\n\n");
+                        limparBuffer();
+                    } else if (strlen(cad_equip[indice_cad_equip].setor_associado) < 4) {
+                        printf("O setor dever conter 4 caracteres\n\n");
+                    } else if (!isalpha(cad_equip[indice_cad_equip].setor_associado[0]) ||
+                               !isalpha(cad_equip[indice_cad_equip].setor_associado[1]) ||
+                               !isdigit(cad_equip[indice_cad_equip].setor_associado[2]) ||
+                               !isdigit(cad_equip[indice_cad_equip].setor_associado[3])) {
+                        printf("O setor deve conter 2 letras e 2 dï¿½gitos em sequï¿½ncia (EX: AA99)!\n\n");
+                    } else {
+                        maiusculo(cad_equip[indice_cad_equip].setor_associado);
+                    }
+                } while (erro == 1 ||
+                        strlen(cad_equip[indice_cad_equip].setor_associado) < 4  ||
+                        !isalpha(cad_equip[indice_cad_equip].setor_associado[0]) ||
+                        !isalpha(cad_equip[indice_cad_equip].setor_associado[1]) ||
+                        !isdigit(cad_equip[indice_cad_equip].setor_associado[2]) ||
+                        !isdigit(cad_equip[indice_cad_equip].setor_associado[3]));
+
+
+                    //estado operacional
+                    printf("Selecione o estado operacional do equipamento:\n\n"
+                        "1. Ativo\n"
+                        "2. Inativo\n"
+                        "3. ManutenÃ§Ã£o\n\n");
+                
+                    receber_opcao(&opcao_selecionada, 1, 3);
+
+                    cad_equip[indice_cad_equip].estado_equipamento = opcao_selecionada;
+                    
+                
+                    //id do operador
+                    do {
+                        printf("\nDigite o ID do operador responsÃ¡vel:");
+                        fgets(cad_equip[indice_cad_equip].id_operador_equipamento, 6, stdin);
+                        
+                        erro = excedeu(cad_equip[indice_cad_equip].id_operador_equipamento);
+
+                        if (erro == 1) {
+                            printf("O id dever conter 4 caracteres\n\n");
+                            limparBuffer();
+                        } else {
+                            for(int i = 0; i <= indice_cad_user; i++) {
+                                erro = 1;
+                                if(!strcmp(cad_op[i].id_operador, cad_equip[indice_cad_equip].id_operador_equipamento)){
+                                    erro = 0;
+                                    break;
+                                }
+                            }
+                            if (erro){
+                                printf("Esse ID nÃ£o estÃ¡ cadastrado. Tente novamente!\n\n");
+                            }
+                        }
+
+                    } while (erro);
+
+                    //nivel de prioridade
+                    printf("\nSelecione o nÃ­vel de prioridade do equipamento:\n\n"
+                           "1. Baixa\n"
+                           "2. MÃ©dia\n"
+                           "3. Alta\n\n");
+
+                    receber_opcao(&opcao_selecionada, 1, 3);
+
+                    cad_equip[indice_cad_equip].nivel_prioridade_equipamento = opcao_selecionada;
+
                 break;
             case 3:
                 system("cls");
@@ -172,7 +268,7 @@ int main(){
                        "1. Estado operacional do equipamento\n"
                        "2. Disponibilidade dos operadores\n"
                        "3. Setor do equipamento\n"
-                       "4. Registrar ocorrências\n"
+                       "4. Registrar ocorrï¿½ncias\n"
                        "5. Desativar registros\n\n");
 
                 receber_opcao(&opcao_selecionada, 1, 5);
@@ -207,12 +303,12 @@ void receber_opcao(int *opt, int min, int max) {
     int flag;
 
     do {
-        printf("Opção: ");
+        printf("Opï¿½ï¿½o: ");
         flag = scanf("%1d", opt);
         limparBuffer();
 
         if (*opt > max || *opt < min) {
-            printf("Opção fora dos limites. Tente novamente.\n");
+            printf("Opï¿½ï¿½o fora dos limites. Tente novamente.\n");
         }
     } while (flag == 0 || *opt > max || *opt < min);
 }
