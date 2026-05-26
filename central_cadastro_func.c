@@ -52,7 +52,7 @@ int main(){
 
     system("cls");
     while (final == 0) {
-        
+
         printf(
             "Selecione uma opção: \n"
             "1. Cadastrar operador\n"
@@ -105,7 +105,7 @@ int main(){
                     } else if (strlen(cad_op[indice_cad_user].nome_operador) < 3) {
                         printf("Formato de nome inválido!\n\n");
                     }
-                    
+
                 } while (erro == 1 || strlen(cad_op[indice_cad_user].nome_operador) < 3);
 
                 do {
@@ -138,7 +138,7 @@ int main(){
                         "1. Básico\n"
                         "2. Intermediário\n"
                         "3. Supervisor técnico\n\n");
-                
+
                 receber_opcao(&opcao_selecionada, 1, 3);
 
                 cad_op[indice_cad_user].nivel_operacional = opcao_selecionada;
@@ -177,101 +177,95 @@ int main(){
                         id_op[i] = '0';
                     }
                 }
+                case 2:
+                if (indice_cad_equip >= 150) {
+                    printf("Limite de equipamentos atingido!\n\n");
+                    break;
+                }
+                verificar_busca_id("ID do equipamento", "A99", cad_equip[indice_cad_equip].id_equipamento, 3, 1);
+                maiusculo(cad_equip[indice_cad_equip].id_equipamento);
 
-                break;
+                printf("\nSelecione o tipo de equipamento: \n\n"
+                       "1. Drone\n"
+                       "2. Braço Robótico\n"
+                       "3. Scanner\n"
+                       "4. Sensor\n\n");
 
+                receber_opcao(&opcao_selecionada, 1, 4);
+                cad_equip[indice_cad_equip].tipo_equipamento = opcao_selecionada;
 
-            // cadastro de equipamento
-            case 2:
-                //id do equipamento
-
-                    //tipo de equipamento
-                    printf("\nSelecione o tipo de equipamento: \n\n"
-                        "1. Drone\n"
-                        "2. Camera\n"
-                        "3. Cancela de acesso\n"
-                        "4. Catraca digital\n\n");
-
-                    receber_opcao(&opcao_selecionada, 1, 4);
-                    
-                    cad_equip[indice_cad_equip].tipo_equipamento = opcao_selecionada;
-                    
-
-                //setor associado
                 do {
-                    printf("Digite o setor do equipamento: ");
+                    printf("Digite o setor do equipamento(EX = AA99): ");
                     fgets(cad_equip[indice_cad_equip].setor_associado, 6, stdin);
 
                     erro = excedeu(cad_equip[indice_cad_equip].setor_associado);
 
-                    if (erro == 1) {
-                        printf("O setor dever conter 4 caracteres\n\n");
-                        limparBuffer();
-                    } else if (strlen(cad_equip[indice_cad_equip].setor_associado) < 4) {
-                        printf("O setor dever conter 4 caracteres\n\n");
+                    if (erro == 1 || strlen(cad_equip[indice_cad_equip].setor_associado) < 4) {
+                        printf("O setor deve conter exatamente 4 caracteres!\n\n");
+                        if (erro == 1) limparBuffer();
+                        erro = 1;
                     } else if (!isalpha(cad_equip[indice_cad_equip].setor_associado[0]) ||
                                !isalpha(cad_equip[indice_cad_equip].setor_associado[1]) ||
                                !isdigit(cad_equip[indice_cad_equip].setor_associado[2]) ||
                                !isdigit(cad_equip[indice_cad_equip].setor_associado[3])) {
                         printf("O setor deve conter 2 letras e 2 dígitos em sequência (EX: AA99)!\n\n");
+                        erro = 1;
                     } else {
                         maiusculo(cad_equip[indice_cad_equip].setor_associado);
+                        erro = 0;
                     }
-                } while (erro == 1 ||
-                        strlen(cad_equip[indice_cad_equip].setor_associado) < 4  ||
-                        !isalpha(cad_equip[indice_cad_equip].setor_associado[0]) ||
-                        !isalpha(cad_equip[indice_cad_equip].setor_associado[1]) ||
-                        !isdigit(cad_equip[indice_cad_equip].setor_associado[2]) ||
-                        !isdigit(cad_equip[indice_cad_equip].setor_associado[3]));
+                } while (erro == 1);
 
+                printf("\nSelecione o estado operacional do equipamento:\n\n"
+                       "1. Ativo\n"
+                       "2. Inativo\n"
+                       "3. Manutenção\n\n");
 
-                    //estado operacional
-                    printf("Selecione o estado operacional do equipamento:\n\n"
-                        "1. Ativo\n"
-                        "2. Inativo\n"
-                        "3. Manutenção\n\n");
-                
-                    receber_opcao(&opcao_selecionada, 1, 3);
+                receber_opcao(&opcao_selecionada, 1, 3);
+                cad_equip[indice_cad_equip].estado_equipamento = opcao_selecionada;
 
-                    cad_equip[indice_cad_equip].estado_equipamento = opcao_selecionada;
-                    
-                
-                    //id do operador
-                    do {
-                        printf("\nDigite o ID do operador responsável:");
-                        fgets(cad_equip[indice_cad_equip].id_operador_equipamento, 6, stdin);
-                        
-                        erro = excedeu(cad_equip[indice_cad_equip].id_operador_equipamento);
+                do {
+                    printf("\nDigite o ID do operador responsável (4 dígitos): ");
+                    fgets(cad_equip[indice_cad_equip].id_operador_equipamento, 6, stdin);
 
-                        if (erro == 1) {
-                            printf("O id dever conter 4 caracteres\n\n");
-                            limparBuffer();
-                        } else {
-                            for(int i = 0; i <= indice_cad_user; i++) {
-                                erro = 1;
-                                if(!strcmp(cad_op[i].id_operador, cad_equip[indice_cad_equip].id_operador_equipamento)){
-                                    erro = 0;
-                                    break;
-                                }
-                            }
-                            if (erro){
-                                printf("Esse ID não está cadastrado. Tente novamente!\n\n");
+                    erro = excedeu(cad_equip[indice_cad_equip].id_operador_equipamento);
+
+                    if (erro == 1) {
+                        printf("O ID deve conter 4 caracteres!\n\n");
+                        limparBuffer();
+                    } else {
+                        cad_equip[indice_cad_equip].id_operador_equipamento[strcspn(cad_equip[indice_cad_equip].id_operador_equipamento, "\n")] = '\0';
+                        erro = 1;
+                        for(int i = 0; i < indice_cad_user; i++) {
+                            if (cad_op[i].registrado == 1 && !strcmp(cad_op[i].id_operador, cad_equip[indice_cad_equip].id_operador_equipamento)){
+                                erro = 0;
+                                break;
                             }
                         }
+                        if (erro){
+                            printf("Esse ID de operador não está cadastrado. Tente novamente!\n\n");
+                        }
+                    }
+                } while (erro);
 
-                    } while (erro);
+                printf("\nSelecione o nível de prioridade do equipamento:\n\n"
+                       "1. Baixa\n"
+                       "2. Média\n"
+                       "3. Alta\n\n");
 
-                    //nivel de prioridade
-                    printf("\nSelecione o nível de prioridade do equipamento:\n\n"
-                           "1. Baixa\n"
-                           "2. Média\n"
-                           "3. Alta\n\n");
+                receber_opcao(&opcao_selecionada, 1, 3);
+                cad_equip[indice_cad_equip].nivel_prioridade_equipamento = opcao_selecionada;
 
-                    receber_opcao(&opcao_selecionada, 1, 3);
+                cad_equip[indice_cad_equip].registrado = 1;
+                indice_cad_equip++;
+                cont_equip++;
 
-                    cad_equip[indice_cad_equip].nivel_prioridade_equipamento = opcao_selecionada;
-
+                printf("\nEquipamento cadastrado com sucesso!\n\n");
                 break;
+
+
+            // cadastro de equipamento
+
             case 3:
                 system("cls");
                 printf("Atualizar:\n\n"
@@ -539,7 +533,7 @@ void verificar_busca_id(char str_verificado[], char formato[], char busca[], int
             erro = 1;
         } else {
             erro = id_invalido(busca, len, alpha);
-            
+
             if (erro == 1) {
                 if (alpha == 0) {
                     printf("\nO %s deve conter %d dígitos!\n\n", str_verificado, len);
