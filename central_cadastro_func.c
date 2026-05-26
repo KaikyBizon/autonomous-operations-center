@@ -11,6 +11,9 @@ void receber_opcao(int *opt, int min, int max);
 int excedeu(char str[]);
 int id_invalido(char str[], int len, int alpha);
 void verificar_busca_id(char str_verificado[], char formato[], char busca[], int len, int alpha);
+void print_tipo_equip(int tipo);
+void print_status(int status);
+void print_estado_equip(int estado);
 
 typedef struct {
     char id_operador[6];
@@ -156,9 +159,9 @@ int main(){
                     limparBuffer();
 
                     if (flag == 0) {
-                        printf("O valor deve ser numï¿½rico.\n");
+                        printf("O valor deve ser numérico.\n");
                     } else if (cad_op[indice_cad_user].operacoes_realizadas < 0) {
-                        printf("O valor nï¿½o pode ser negativo.\n");
+                        printf("O valor não pode ser negativo.\n");
                     }
                 } while (flag == 0 || cad_op[indice_cad_user].operacoes_realizadas < 0);
 
@@ -304,23 +307,10 @@ int main(){
                         if (erro == 1) {
                             printf("Equipamento não encontrado.\n");
                         } else {
-                            printf(
-                                "\nEquipamento %s - %d\n"
-                                "Estado atual: ",
-                                cad_equip[idx].id_equipamento,
-                                cad_equip[idx].tipo_equipamento
-                            );
-                            switch (cad_equip[idx].estado_equipamento) {
-                                case 1:
-                                    printf("Ativo\n\n");
-                                    break;
-                                case 2:
-                                    printf("Inativo\n\n");
-                                    break;
-                                case 3:
-                                    printf("Manutenção\n\n");
-                                    break;
-                            }
+                            printf("\nEquipamento %s - ", cad_equip[idx].id_equipamento);
+                            print_tipo_equip(cad_equip[idx].tipo_equipamento);
+
+                            printf("Estado atual: ");
 
                             printf("Atualizar estado:\n"
                                    "1. Ativo\n"
@@ -339,7 +329,7 @@ int main(){
                             break;
                         }
 
-                        verificar_busca_id("ID do operador", "0000", busca, 4, 0);
+                        verificar_busca_id("ID do operador", "1111", busca, 4, 0);
 
                         erro = 1;
                         for (int i = 0; i < 50; i++) {
@@ -361,20 +351,7 @@ int main(){
                                 cad_op[idx].nome_operador
                             );
 
-                            switch (cad_op[idx].status_operador) {
-                                case 1:
-                                    printf("Ativo\n\n");
-                                    break;
-                                case 2:
-                                    printf("Ocupado\n\n");
-                                    break;
-                                case 3:
-                                    printf("Inativo\n\n");
-                                    break;
-                                case 4:
-                                    printf("Bloqueado\n\n");
-                                    break;
-                            }
+                            print_status(cad_op[idx].status_operador);
 
                             printf("Atualizar status:\n"
                                    "1. Ativo\n"
@@ -411,13 +388,9 @@ int main(){
                         if (erro == 1) {
                             printf("Equipamento não encontrado.\n");
                         } else {
-                            printf(
-                                "Equipamento %s - %d\n"
-                                "Setor atual: %s\n\n",
-                                cad_equip[idx].id_equipamento,
-                                cad_equip[idx].tipo_equipamento,
-                                cad_equip[idx].setor_associado
-                            );
+                            printf("Equipamento %s - ", cad_equip[idx].id_equipamento);
+                            print_tipo_equip(cad_equip[idx].tipo_equipamento);
+                            printf("Setor atual: %s\n\n", cad_equip[idx].setor_associado);
 
                             verificar_busca_id("setor", "AA99", busca, 4, 2);
 
@@ -468,7 +441,7 @@ int main(){
                                     break;
                                 }
 
-                                verificar_busca_id("ID do operador", "0000", busca, 4, 0);
+                                verificar_busca_id("ID do operador", "1111", busca, 4, 0);
 
                                 erro = 1;
                                 for (int i = 0; i < 50; i++) {
@@ -591,5 +564,53 @@ void minusculo(char str[]) {
 void maiusculo(char str[]) {
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = toupper(str[i]);
+    }
+}
+
+void print_tipo_equip(int tipo) {
+    switch (tipo) {
+        case 1:
+            printf("Drone\n");
+            break;
+        case 2:
+            printf("Camera\n");
+            break;
+        case 3:
+            printf("Cancela de acesso\n");
+            break;
+        case 4:
+            printf("Catraca digital\n");
+            break;
+    }
+}
+
+void print_status(int status) {
+    switch (status) {
+        case 1:
+            printf("Ativo\n\n");
+            break;
+        case 2:
+            printf("Ocupado\n\n");
+            break;
+        case 3:
+            printf("Inativo\n\n");
+            break;
+        case 4:
+            printf("Bloqueado\n\n");
+            break;
+    }
+}
+
+void print_estado_equip(int estado) {
+    switch (estado) {
+        case 1:
+            printf("Ativo\n\n");
+            break;
+        case 2:
+            printf("Inativo\n\n");
+            break;
+        case 3:
+            printf("Manutenção\n\n");
+            break;
     }
 }
