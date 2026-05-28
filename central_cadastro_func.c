@@ -4,6 +4,27 @@
 #include <ctype.h>
 #include <locale.h>
 
+typedef struct {
+    int id_operador;
+    char nome_operador[72];
+    char setor_operador[6];
+    int nivel_operacional;
+    int status_operador;
+    int operacoes_realizadas;
+    int equips;
+    int registrado;
+} cadastro_operador;
+
+typedef struct {
+    char id_equipamento[5];
+    int tipo_equipamento;
+    int estado_equipamento;
+    int nivel_prioridade_equipamento;
+    int idx_op;
+    char setor_associado[6];
+    int registrado;
+} cadastro_equipamento;
+
 void minusculo(char str[]);
 void maiusculo(char str[]);
 void limparBuffer();
@@ -15,36 +36,17 @@ void print_tipo_equip(int tipo);
 void print_status(int status);
 void print_estado_equip(int estado);
 void print_prioridade_equip(int prioridade);
-
-typedef struct {
-    int id_operador;
-    char nome_operador[72];
-    char setor_operador[6];
-    int nivel_operacional;
-    int status_operador;
-    int operacoes_realizadas;
-    int registrado;
-} cadastro_operador;
-
-typedef struct {
-    char id_equipamento[5];
-    int tipo_equipamento;
-    int estado_equipamento;
-    int nivel_prioridade_equipamento;
-    int id_operador_equipamento;
-    char setor_associado[6];
-    int registrado;
-} cadastro_equipamento;
+int verificar_disponibilidade(cadastro_operador cad_op[], cadastro_equipamento equip);
 
 int main(){
     setlocale(LC_ALL, "portuguese");
 
     cadastro_operador cad_op[50];
     cadastro_equipamento cad_equip[150];
-    int opcao_selecionada, indice_cad_user = 0, indice_cad_equip = 0;
+    int opcao_selecionada;
     int erro, flag, final = 0;
     int id_op;
-    int cont_equip = 0;
+    int cont_op = 0, cont_equip = 0;
     char busca[6];
     int idx;
 
@@ -94,25 +96,36 @@ int main(){
 
         switch (opcao_selecionada) {
             case 1:
-                cad_op[indice_cad_user].id_operador = id_op;
-                printf("ID do operador: %d\n\n", cad_op[indice_cad_user].id_operador);
+                if (cont_op >= 50) {
+                    printf("Limite de operadores atingido!\n\n");
+                    break;
+                }
+
+                for (int i = 0; i < 50; i++) {
+                    if (cad_op[i].registrado == 0) {
+                        idx = i;
+                        break;
+                    }
+                }
+                cad_op[idx].equips = 0;
+
+                printf("ID do operador: %d\n\n", cad_op[idx].id_operador);
 
                 do {
                     printf("Digite o nome do operador: ");
-                    fgets(cad_op[indice_cad_user].nome_operador, 72, stdin);
+                    fgets(cad_op[idx].nome_operador, 72, stdin);
 
-                    erro = excedeu(cad_op[indice_cad_user].nome_operador);
+                    erro = excedeu(cad_op[idx].nome_operador);
 
-                    if (erro == 1){
-                        printf("Formato de nome inválido!\n\n");
-                        limparBuffer();
-                    } else if (strlen(cad_op[indice_cad_user].nome_operador) < 3) {
+                    if (erro == 1 || strlen(cad_op[idx].nome_operador) < 3){
                         printf("Formato de nome inválido!\n\n");
                     }
 
-                } while (erro == 1 || strlen(cad_op[indice_cad_user].nome_operador) < 3);
+                } while (erro == 1 || strlen(cad_op[idx].nome_operador) < 3);
 
-                verificar_busca_id("setor do operador", "AA99", cad_op[indice_cad_user].setor_operador, 4, 2);
+                verificar_busca_id("setor do operador", "AA99", cad_op[idx].setor_operador, 4, 2);
+
+                maiusculo(cad_op[idx].setor_operador);
 
                 printf("Nível operacional do operador:\n\n"
                         "1. Básico\n"
@@ -121,7 +134,7 @@ int main(){
 
                 receber_opcao(&opcao_selecionada, 1, 3);
 
-                cad_op[indice_cad_user].nivel_operacional = opcao_selecionada;
+                cad_op[idx].nivel_operacional = opcao_selecionada;
 
                 printf("\nStatus do operador:\n\n"
                         "1. Ativo\n"
@@ -131,31 +144,79 @@ int main(){
 
                 receber_opcao(&opcao_selecionada, 1, 4);
 
-                cad_op[indice_cad_user].status_operador = opcao_selecionada;
+                cad_op[idx].status_operador = opcao_selecionada;
 
                 do {
                     printf("\nDigite a quantidade de operações já realizadas pelo operador: ");
-                    flag = scanf("%d", &cad_op[indice_cad_user].operacoes_realizadas);
+                    flag = scanf("%d", &cad_op[idx].operacoes_realizadas);
                     limparBuffer();
 
                     if (flag == 0) {
                         printf("O valor deve ser numérico.\n");
-                    } else if (cad_op[indice_cad_user].operacoes_realizadas < 0) {
+                    } else if (cad_op[idx].operacoes_realizadas < 0) {
                         printf("O valor não pode ser negativo.\n");
                     }
-                } while (flag == 0 || cad_op[indice_cad_user].operacoes_realizadas < 0);
+                } while (flag == 0 || cad_op[idx].operacoes_realizadas < 0);
 
-                cad_op[indice_cad_user].registrado = 1;
+                cad_op[idx].registrado = 1;
 
-                indice_cad_user++;
-
+                cont_op++;
                 break;
             // cadastro de equipamento
             case 2:
                 //id do equipamento
-                if (indice_cad_equip >= 150) {
+                if (cont_equip >= 150) {
                     printf("Limite de equipamentos atingido!\n\n");
                     break;
+                }
+
+                for (int i = 0; i < 150; i++) {
+                    if (cad_equip[i].registrado == 0) {
+                        idx = i;
+                        break;
+                    }
+                }
+
+                printf("Operadores disponíveis:\n\n");
+                erro = 1;
+                for (int i = 0; i < 50; i++) {
+                    if (cad_op[i].registrado == 1 &&
+                            cad_op[i].setor_operador == cad_equip[idx].setor_associado &&
+                            cad_op[i].status_operador == 1) {
+                        erro = 0;
+                        printf("%d - %s\n", cad_op[i].id_operador, cad_op[i].nome_operador);
+                    }
+                }
+
+                if (erro == 1) {
+                    printf("Nenhum operador disponível.\n\n");
+                    break;
+                }
+
+                //id do operador
+                do {
+                    printf("\nDigite o ID do operador responsável: ");
+                    flag = scanf("%d", &id_op);
+                    limparBuffer();
+
+                    if (flag == 0) {
+                        printf("O ID é composto por 4 dígitos.\n\n");
+                    } else if (id_op < 1000 ||
+                            id_op > 1049) {
+                        printf("ID fora dos limites.\n\n");
+                    } else {
+                        erro = verificar_disponibilidade(cad_op, cad_equip[idx]);
+                    }
+
+                } while (flag == 0 || erro != 0 ||
+                        id_op < 1000 ||
+                        id_op > 1049);
+
+                for (int i = 0; i < 50; i++) {
+                    if (cad_op[i].id_operador == id_op) {
+                        cad_equip[idx].idx_op = i;
+                        break;
+                    }
                 }
 
                 //tipo de equipamento
@@ -167,11 +228,12 @@ int main(){
 
                 receber_opcao(&opcao_selecionada, 1, 4);
 
-                cad_equip[indice_cad_equip].tipo_equipamento = opcao_selecionada;
-
+                cad_equip[idx].tipo_equipamento = opcao_selecionada;
 
                 //setor associado
-                verificar_busca_id("setor do equipamento", "AA99", cad_equip[indice_cad_equip].setor_associado, 4, 2);
+                verificar_busca_id("setor do equipamento", "AA99", cad_equip[idx].setor_associado, 4, 2);
+
+                maiusculo(cad_equip[idx].setor_associado);
 
                 //estado operacional
                 printf("Selecione o estado operacional do equipamento:\n\n"
@@ -181,37 +243,7 @@ int main(){
 
                 receber_opcao(&opcao_selecionada, 1, 3);
 
-                cad_equip[indice_cad_equip].estado_equipamento = opcao_selecionada;
-
-
-                //id do operador
-                do {
-                    printf("\nDigite o ID do operador responsável:");
-                    flag = scanf("%d", &cad_equip[indice_cad_equip].id_operador_equipamento);
-                    limparBuffer();
-
-                    if (flag == 0) {
-                        printf("O ID é composto por 4 dígitos.\n\n");
-                    } else if (cad_equip[indice_cad_equip].id_operador_equipamento < 1000 ||
-                            cad_equip[indice_cad_equip].id_operador_equipamento > 1049) {
-                        printf("ID fora dos limites.\n\n");
-                    } else {
-                        erro = 1;
-                        for (int i = 0; i <= 50; i++) {
-                            if (cad_op[i].id_operador == cad_equip[indice_cad_equip].id_operador_equipamento){
-                                erro = 0;
-                                break;
-                            }
-
-                            if (erro == 1) {
-                                printf("Este ID não está registrado. Tente novamente.\n\n");
-                            }
-                        }
-                    }
-
-                } while (flag == 0 || erro == 1 ||
-                        cad_equip[indice_cad_equip].id_operador_equipamento < 1000 ||
-                        cad_equip[indice_cad_equip].id_operador_equipamento > 1049);
+                cad_equip[idx].estado_equipamento = opcao_selecionada;
 
                 //nivel de prioridade
                 printf("\nSelecione o nível de prioridade do equipamento:\n\n"
@@ -221,19 +253,20 @@ int main(){
 
                 receber_opcao(&opcao_selecionada, 1, 3);
 
-                cad_equip[indice_cad_equip].nivel_prioridade_equipamento = opcao_selecionada;
+                cad_equip[idx].nivel_prioridade_equipamento = opcao_selecionada;
 
                 printf("\nEquipamento cadastrado com sucesso!\n\n");
+                cad_equip[idx].registrado = 1;
+                cont_equip++;
                 break;
-
 
             // cadastro de equipamento
 
             case 3:
                 system("cls");
                 printf("Atualizar:\n\n"
-                       "1. Operador\n"
-                       "2. Equipamento\n\n");
+                       "1. Equipamento\n"
+                       "2. Operador\n\n");
 
                 receber_opcao(&opcao_selecionada, 1, 2);
 
@@ -272,9 +305,10 @@ int main(){
 
                         receber_opcao(&opcao_selecionada, 1, 5);
 
+                        printf("\nEquipamento %s - ", cad_equip[idx].id_equipamento);
+
                         switch (opcao_selecionada) {
                             case 1:
-                                printf("\nEquipamento %s - ", cad_equip[idx].id_equipamento);
                                 print_tipo_equip(cad_equip[idx].tipo_equipamento);
 
                                 printf("Estado atual: ");
@@ -291,21 +325,29 @@ int main(){
                                 printf("\nEstado atualizado com sucesso!\n\n");
                                 break;
                             case 2:
-                                printf("Equipamento %s - ", cad_equip[idx].id_equipamento);
                                 print_tipo_equip(cad_equip[idx].tipo_equipamento);
                                 printf("Setor: %s\n", cad_equip[idx].setor_associado);
 
-                                printf("Operador atual: %d - ",
-                                        cad_equip[idx].id_operador_equipamento);
+                                printf("Operador atual: %d - %s",
+                                        cad_op[cad_equip[idx].idx_op].id_operador,
+                                        cad_op[cad_equip[idx].idx_op].nome_operador);
 
+                                printf("Operadores disponíveis:\n\n");
+                                erro = 1;
                                 for (int i = 0; i < 50; i++) {
-                                    if (cad_op[i].id_operador == cad_equip[idx].id_operador_equipamento) {
-                                        printf("%s", cad_op[i].nome_operador);
-                                        break;
+                                    if (cad_op[i].registrado == 1 &&
+                                        cad_op[i].setor_operador == cad_equip[idx].setor_associado &&
+                                        i != cad_equip[idx].idx_op &&
+                                        cad_op[i].status_operador == 1) {
+                                        erro = 0;
+                                        printf("%d - %s\n", cad_op[i].id_operador, cad_op[i].nome_operador);
                                     }
                                 }
 
-                                printf("\n\n");
+                                if (erro == 1) {
+                                    printf("Não há operadores disponíveis para o equipamento.\n");
+                                    break;
+                                }
 
                                 do {
                                     printf("Digite o ID do operador: ");
@@ -313,39 +355,24 @@ int main(){
                                     limparBuffer();
 
                                     if (flag == 0) {
-                                        printf("O ID deve ser numérico!\n");
+                                        printf("O ID deve ser numérico!\n\n");
                                     } else if (id_op < 1000 || id_op > 1049) {
-                                        printf("ID fora dos limites!\n");
+                                        printf("ID fora dos limites!\n\n");
+                                    } else if (id_op == cad_op[cad_equip[idx].idx_op].id_operador) {
+                                        printf("O operador já está vinculado a este equipamento!\n\n");
+                                    } else {
+                                        erro = verificar_disponibilidade(cad_op, cad_equip[idx]);
                                     }
-                                } while (flag == 0 || id_op < 1000 || id_op > 1049);
-
-                                erro = 1;
-                                for (int i = 0; i < 50; i++) {
-                                    if (cad_op[i].registrado == 1 &&
-                                        cad_op[i].id_operador == id_op) {
-
-                                        if (strcmp(cad_op[i].setor_operador, cad_equip[idx].setor_associado) == 0) {
-                                            cad_equip[idx].id_operador_equipamento = id_op;
-                                            erro = 0;
-                                            printf("Operador atualizado para %d - %s\n\n",
-                                                    cad_equip[idx].id_operador_equipamento,
-                                                    cad_op[i].nome_operador);
-                                        } else {
-                                            printf("Incompatível! O operador é do setor %s.\n\n", cad_op[i].setor_operador);
-                                        }
-                                        break;
-                                    }
-                                }
-
-                                if (erro == 1) {
-                                    printf("Operador não encontrado.\n\n");
-                                }
+                                } while (flag == 0 ||
+                                         erro != 0 ||
+                                         id_op < 1000 ||
+                                         id_op > 1049 ||
+                                         id_op == cad_op[cad_equip[idx].idx_op].id_operador);
                                 break;
                             case 3:
-                                printf("\nEquipamento %s - ", cad_equip[idx].id_equipamento);
                                 print_tipo_equip(cad_equip[idx].tipo_equipamento);
 
-                                printf("Setor atual: %s", cad_equip[idx].setor_associado);
+                                printf("Setor atual: %s\n\n", cad_equip[idx].setor_associado);
 
                                 verificar_busca_id("setor", "AA99", busca, 4, 2);
 
@@ -355,7 +382,6 @@ int main(){
 
                                 break;
                             case 4:
-                                printf("\nEquipamento %s - ", cad_equip[idx].id_equipamento);
                                 print_tipo_equip(cad_equip[idx].tipo_equipamento);
 
                                 printf("Prioridade atual: ");
@@ -373,13 +399,14 @@ int main(){
                                 break;
                             case 5:
                                 cad_equip[idx].registrado = 0;
+                                cont_equip--;
                                 printf("Equipamento desativado do registro.\n\n");
                                 break;
                         }
                         break;
                     case 2:
                         system("cls");
-                        if (indice_cad_user == 0) {
+                        if (cont_op == 0) {
                             printf("Nenhum operador registrado!");
                             break;
                         }
@@ -419,15 +446,11 @@ int main(){
 
                         receber_opcao(&opcao_selecionada, 1, 4);
 
+                        printf("\nOperador %d - %s\n", cad_op[idx].id_operador, cad_op[idx].nome_operador);
+
                         switch (opcao_selecionada) {
                             case 1:
-                                printf(
-                                        "\nOperador %d - %s\n"
-                                        "Setor atual: %s",
-                                        cad_op[idx].id_operador,
-                                        cad_op[idx].nome_operador,
-                                        cad_op[idx].setor_operador
-                                      );
+                                printf("Setor atual: %s\n\n", cad_op[idx].setor_operador);
 
                                 verificar_busca_id("setor", "AA99", busca, 4, 2);
 
@@ -436,12 +459,7 @@ int main(){
                                 printf("Setor atualizado com sucesso!\n\n");
                                 break;
                             case 2:
-                                printf(
-                                        "\nOperador %d - %s\n"
-                                        "Status atual: ",
-                                        cad_op[idx].id_operador,
-                                        cad_op[idx].nome_operador
-                                      );
+                                printf("Status atual: ");
 
                                 print_status(cad_op[idx].status_operador);
 
@@ -457,13 +475,7 @@ int main(){
                                 printf("\nStatus atualizado com sucesso!\n\n");
                                 break;
                             case 3:
-                                printf(
-                                        "\nOperador %d - %s\n"
-                                        "Operações realizadas: %d",
-                                        cad_op[idx].id_operador,
-                                        cad_op[idx].nome_operador,
-                                        cad_op[idx].operacoes_realizadas
-                                      );
+                                printf("Operações realizadas: %d\n\n", cad_op[idx].operacoes_realizadas);
 
                                 do {
                                     printf("Digite a quantidade de operações realizadas pelo operador: ");
@@ -481,7 +493,7 @@ int main(){
                                 erro = 0;
                                 for (int i = 0; i < 150; i++) {
                                     if (cad_equip[i].registrado == 1 &&
-                                        cad_equip[i].id_operador_equipamento == cad_op[idx].id_operador) {
+                                        cad_equip[i].idx_op == idx) {
                                         if (erro == 0) {
                                             erro = 1;
                                             printf("O operador ainda está responsável por equipamentos:\n");
@@ -494,6 +506,7 @@ int main(){
 
                                 if (erro == 0) {
                                     cad_op[idx].registrado = 0;
+                                    cont_op--;
                                     printf("Operador desativado do registro.\n\n");
                                 }
                                 break;
@@ -519,7 +532,7 @@ void receber_opcao(int *opt, int min, int max) {
 
     do {
         printf("Opção: ");
-        flag = scanf("%1d", opt);
+        flag = scanf("%d", opt);
         limparBuffer();
 
         if (flag == 0 || *opt > max || *opt < min) {
@@ -603,6 +616,34 @@ void maiusculo(char str[]) {
     for (int i = 0; str[i] != '\0'; i++) {
         str[i] = toupper(str[i]);
     }
+}
+
+int verificar_disponibilidade(cadastro_operador cad_op[], cadastro_equipamento equip) {
+    for (int i = 0; i <= 50; i++) {
+        if (cad_op[i].registrado == 1 &&
+            i != equip.idx_op) {
+            if (strcmp(cad_op[i].setor_operador, equip.setor_associado) == 0) {
+                if (cad_op[i].status_operador == 1) {
+                    cad_op[i].equips++;
+
+                    if (cad_op[i].equips == cad_op[i].nivel_operacional) {
+                        cad_op[i].status_operador = 2;
+                    }
+                    // Tudo certo
+                    return 0;
+                }
+                // Operador não disponível
+                printf("O operador não está disponível.\n\n");
+                return 1;
+            }
+            // Operador de outro setor
+            printf("O operador pertence a outro setor.\n\n");
+            return 2;
+        }
+    }
+    // Operador não encontrado
+    printf("O ID do operador não está registrado.\n\n");
+    return 3;
 }
 
 void print_tipo_equip(int tipo) {
