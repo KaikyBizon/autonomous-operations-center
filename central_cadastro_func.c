@@ -48,6 +48,7 @@ int main(){
     int id_op;
     int cont_op = 0, cont_equip = 0;
     char busca[6];
+    char busca_consultar[72];
     int idx;
 
     // Inicialização de variáveis
@@ -515,6 +516,101 @@ int main(){
                 }
                 break;
             case 4:
+                printf("Selecione a opção que deseja consultar:\n\n"
+                       "1. Consultar status de operador\n\n"
+                       "2. Consultar estado operacional de equipamento\n\n"
+                       "3. Pesquisar operadores disponiveis para operar equipamento em determinado setor\n");
+
+                receber_opcao(&opcao_selecionada, 1, 3);
+
+                switch (opcao_selecionada) {
+                    case 1:
+                        int achou_user = 0;
+                        do {
+                            printf("Digite o nome ou ID de um operador: ");
+                            fgets(busca_consultar, 72, stdin);
+
+                            // 1. Remover o '\n' que o fgets traz junto
+                            busca_consultar[strcspn(busca_consultar, "\n")] = '\0';
+
+                            // Se o usuário só der 'Enter' sem digitar nada, evita o erro
+                            if (strlen(busca_consultar) == 0) {
+                                printf("Entrada vazia. Tente novamente!\n");
+                                continue;
+                            }
+
+                            // 2. Identificar se é ID ou Nome
+                            int eh_id = 1;
+                            for (int i = 0; busca_consultar[i] != '\0'; i++) {
+                                if (!isdigit(busca_consultar[i])) {
+                                    eh_id = 0; // Se achou qualquer caractere que não seja número, é um nome
+                                    break;
+                                }
+                            }
+
+                            int digitou_id = 0;
+                            if (eh_id) {
+                                // Converte a string direto para inteiro de forma segura
+                                digitou_id = atoi(busca_consultar);
+
+                                // Validação do intervalo do ID que você pediu
+                                if (digitou_id < 1000 || digitou_id > 1049) {
+                                    printf("ID inválido (deve ser entre 1000 e 1049). Tente novamente!\n");
+                                    continue;
+                                }
+                            }
+
+                            // 3. Realizar a busca no vetor
+                            for (int i = 0; i < 50; i++) {
+                                if (eh_id) {
+                                    // Se for ID, compara numericamente
+                                    if (digitou_id == cad_op[i].id_operador) {
+                                        achou_user = 1;
+                                        printf("O operador %s está ", cad_op[i].nome_operador);
+                                        print_status(cad_op[i].status_operador);
+                                        break;
+                                    }
+                                } else {
+                                    // Se for nome, compara as strings (agora sem o '\n')
+                                    if (strcmp(busca_consultar, cad_op[i].nome_operador) == 0) {
+                                        achou_user = 1;
+                                        printf("O operador %s está ", cad_op[i].nome_operador);
+                                        print_status(cad_op[i].status_operador);
+                                        break;
+                                    }
+                                }
+                            }
+
+                            // 4. Feedback caso não encontre
+                            if (!achou_user) {
+                                printf("Nenhum usuário encontrado com esse %s. Tente novamente!\n", eh_id ? "ID" : "nome");
+                            } else {
+                                printf("Usuário encontrado com sucesso!\n");
+                            }
+
+                        } while (achou_user == 0);
+                        break;
+                    case 2:
+                        verificar_busca_id("ID do equipamento", "A99", busca_consultar, 3, 1);
+                        for (int i = 0; i < 149; i++){
+                            if (!strcmp(busca_consultar, cad_equip[i].id_equipamento)){
+                                printf("Atualmente este equipamento está ");
+                                print_estado_equip(cad_equip[i].estado_equipamento);
+                            }
+                        }
+                        break;
+                    case 3:
+                        verificar_busca_id("ID do equipamento", "A99", busca_consultar, 3, 1);
+                        for (int i = 0; i < 149; i++){
+                            if (!strcmp(busca_consultar, cad_equip[i].id_equipamento)){
+                                for (int k = 0; k < 49; k++){
+                                    if (!strcmp(busca_consultar, cad_op[k].setor_operador) && cad_op[k].status_operador == 1){
+                                        printf("O operador %s está disponível para operar este equipamento!", cad_op[k].nome_operador);
+                                    }
+                                }
+                            }
+                        }
+                }
                 break;
             case 5:
                 break;
