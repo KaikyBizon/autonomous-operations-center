@@ -61,6 +61,7 @@ int main(){
     int idx;
     char s_busca[6];
 
+    //comentar este for quando for testar
     for (int i = 0; i < LEN_OP; i++) {
         cad_op[i].id_operador = 1000 + i;
         cad_op[i].registrado = 0;
