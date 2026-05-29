@@ -313,6 +313,12 @@ int main(){
 
                                 cad_equip[idx].estado_equipamento = opcao_selecionada;
                                 printf("\nEstado atualizado com sucesso!\n\n");
+
+                                if(cad_equip[idx].idx_op != LEN_OP){
+                                    cad_op[cad_equip[idx].idx_op].equips -= 1;
+                                    cad_op[cad_equip[idx].idx_op].status_operador = 1;
+                                    cad_equip[idx].idx_op = LEN_OP;
+                                }
                                 break;
                             case 2:
                                 print_tipo_equip(cad_equip[idx].tipo_equipamento);
