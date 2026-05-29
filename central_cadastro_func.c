@@ -41,11 +41,11 @@ void print_estado_equip(int estado);
 void print_prioridade_equip(int prioridade);
 int verificar_disponibilidade(cadastro_operador cad_op[], cadastro_equipamento equip);
 
-void listarTodosOperadores(cadastro_operador cad_op[], int total_operadores);
-void listarOperadoresPorSetor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
-void listarEquipamentosPorSetor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
-void relatorioGeralSetor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]);
-void operadorMaisAtivoDoSetor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
+void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores);
+void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
+void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
+void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]);
+void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
 
 int main(){
     setlocale(LC_ALL, "portuguese");
@@ -624,27 +624,27 @@ int main(){
 
                 switch(opcao_selecionada) {
                     case 1:
-                        listarTodosOperadores(cad_op, LEN_OP);
+                        listar_todos_operadores(cad_op, LEN_OP);
                         break;
                     case 2:
                         verificar_busca_id("setor para busca", "AA99", s_busca, 4, 2);
                         maiusculo(s_busca);
-                        listarOperadoresPorSetor(cad_op, LEN_OP, s_busca);
+                        listar_operadores_por_setor(cad_op, LEN_OP, s_busca);
                         break;
                     case 3:
                         verificar_busca_id("setor para busca", "AA99", s_busca, 4, 2);
                         maiusculo(s_busca);
-                        listarEquipamentosPorSetor(cad_equip, LEN_EQ, s_busca);
+                        listar_equipamentos_por_setor(cad_equip, LEN_EQ, s_busca);
                         break;
                     case 4:
                         verificar_busca_id("setor para busca", "AA99", s_busca, 4, 2);
                         maiusculo(s_busca);
-                        relatorioGeralSetor(cad_op, LEN_OP, cad_equip, LEN_EQ, s_busca);
+                        relatorio_geral_setor(cad_op, LEN_OP, cad_equip, LEN_EQ, s_busca);
                         break;
                     case 5:
                         verificar_busca_id("setor para busca", "AA99", s_busca, 4, 2);
                         maiusculo(s_busca);
-                        operadorMaisAtivoDoSetor(cad_op, LEN_OP, s_busca);
+                        operador_mais_ativo_setor(cad_op, LEN_OP, s_busca);
                         break;
                 }
                 printf("\nPressione Enter para voltar ao menu...");
@@ -825,7 +825,7 @@ void print_prioridade_equip(int prioridade) {
     }
 }
 
-void listarTodosOperadores(cadastro_operador cad_op[], int total_operadores) {
+void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores) {
     printf("\n Relatório - Todos os Operadores \n");
     int encontrou = 0;
     for(int i = 0; i < total_operadores; i++) {
@@ -839,7 +839,7 @@ void listarTodosOperadores(cadastro_operador cad_op[], int total_operadores) {
     if(!encontrou) printf("Nenhum operador registrado ativo.\n");
 }
 
-void listarOperadoresPorSetor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
+void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
     printf("\n Operadores do Setor %s \n", setorBusca);
     int encontrou = 0;
     for(int i = 0; i < total_operadores; i++) {
@@ -852,7 +852,7 @@ void listarOperadoresPorSetor(cadastro_operador cad_op[], int total_operadores, 
     if(!encontrou) printf("Nenhum operador encontrado neste setor.\n");
 }
 
-void listarEquipamentosPorSetor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
+void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
     printf("\n Equipamentos do Setor %s \n", setorBusca);
     int encontrou = 0;
     for(int i = 0; i < total_equipamentos; i++) {
@@ -867,7 +867,7 @@ void listarEquipamentosPorSetor(cadastro_equipamento cad_equip[], int total_equi
     if(!encontrou) printf("Nenhum equipamento encontrado neste setor.\n");
 }
 
-void relatorioGeralSetor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]) {
+void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]) {
     printf("\n Relatório Integrado do Setor %s \n", setorBusca);
 
     printf("\nOperadores no Setor\n");
@@ -886,7 +886,7 @@ void relatorioGeralSetor(cadastro_operador cad_op[], int total_ops, cadastro_equ
     }
 }
 
-void operadorMaisAtivoDoSetor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
+void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
     int maiorQtd = -1;
     int indiceMaior = -1;
 
