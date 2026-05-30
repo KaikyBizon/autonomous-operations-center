@@ -217,8 +217,6 @@ int main(){
                     if (erro != 0) {
                         break;
                     }
-
-                    atualizar_op_equips(&cad_op[cad_equip[idx].idx_op], 1);
                 } else {
                     cad_equip[idx].idx_op = LEN_OP;
                 }
@@ -339,8 +337,8 @@ int main(){
                                         cad_equip[idx].estado_equipamento = opcao_selecionada;
 
                                         printf("\nEstado atualizado com sucesso!\n\n");
+                                        esperar();
                                     }
-                                    esperar();
                                     break;
                                 case 2:
                                     printf("\nSetor: %s\n\n", cad_equip[idx].setor_associado);
@@ -361,8 +359,8 @@ int main(){
 
                                     if (erro == 0) {
                                         printf("\nOperador atualizado com sucesso!\n\n");
+                                        esperar();
                                     }
-                                    esperar();
                                     break;
                                 case 3:
                                     printf("\nSetor atual: %s\n\n", cad_equip[idx].setor_associado);
@@ -379,11 +377,11 @@ int main(){
 
                                     if (erro == 0) {
                                         printf("\nSetor atualizado com sucesso!\n\n");
+                                        esperar();
                                     } else {
                                         strcpy(cad_equip[idx].setor_associado, buffer_id);
                                     }
 
-                                    esperar();
                                     break;
                                 case 4:
                                     printf("\nPrioridade atual: ");
@@ -562,11 +560,17 @@ int main(){
                                         break;
                                     }
 
-                                    cad_op[idx].registrado = 0;
-                                    cont_op--;
+                                    printf("\n\nEssa ação não pode ser desfeita. Deseja prosseguir? [y/N] ");
+                                    alternativa = toupper(getchar());
+                                    limparBuffer();
 
-                                    printf("Operador desativado do registro.\n\n");
-                                    esperar();
+                                    if (alternativa == 'Y') {
+                                        cad_op[idx].registrado = 0;
+                                        cont_op--;
+
+                                        printf("Operador desativado do registro.\n\n");
+                                        esperar();
+                                    }
                                     break;
                                 case 5:
                                     final = 1;
@@ -823,7 +827,7 @@ int verificar_disponibilidade(cadastro_operador cad_op[], int id, cadastro_equip
                 return 4;
             }
 
-            atualizar_op_equips(&cad_op[(*equip).idx_op], -1);
+            atualizar_op_equips(&cad_op[(*equip).idx_op], 1);
             (*equip).idx_op = i;
             return 0;
         }
@@ -859,6 +863,7 @@ int mudar_operador(cadastro_operador cad_op[], cadastro_equipamento *equip, int 
 
     if (erro == 1) {
         printf("Nenhum operador disponível para o equipamento.\n\n");
+        esperar();
         return 5;
     }
 
