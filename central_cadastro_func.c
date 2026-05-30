@@ -54,7 +54,7 @@ void operador_mais_ativo_do_setor(cadastro_operador cad_op[], int total_operador
 int main(){
     setlocale(LC_ALL, "portuguese");
 
-    // cadastro_operador cad_op[LEN_OP];
+    cadastro_operador cad_op[LEN_OP];
     cadastro_equipamento cad_equip[LEN_EQ];
     int opcao_selecionada;
     int erro, flag, final = 0;
@@ -65,64 +65,11 @@ int main(){
     int idx;
     char alternativa;
 
-    // for (int i = 0; i < LEN_OP; i++) {
-    //     cad_op[i].id_operador = 1000 + i;
-    //     cad_op[i].registrado = 0;
-    // }
-
-    cont_op = 50;
-cadastro_operador cad_op[50] = {
-    {1000, "Ana Silva", "TI01", 1, 1, 0, 1, 1},
-    {1001, "Bruno Santos", "RH02", 2, 1, 1, 1, 1},
-    {1002, "Carlos Oliveira", "RH02", 2, 1, 1, 1, 1},
-    {1003, "Diana Souza", "QC04", 1, 4, 3, 1, 1},
-    {1004, "Eduardo Rodrigues", "LO05", 2, 1, 4, 2, 1},
-    {1005, "Fernanda Ferreira", "AD06", 3, 2, 5, 3, 1},
-    {1006, "Gabriel Almeida", "TI07", 1, 3, 6, 1, 0},
-    {1007, "Helena Silva", "RH08", 2, 4, 7, 2, 1},
-    {1008, "Ana Santos", "PR09", 3, 1, 8, 3, 1},
-    {1009, "Bruno Oliveira", "QC10", 1, 2, 9, 1, 1},
-    {1010, "Carlos Souza", "LO11", 2, 3, 10, 2, 1},
-    {1011, "Diana Rodrigues", "AD12", 3, 4, 0, 3, 1},
-    {1012, "Eduardo Ferreira", "TI13", 1, 1, 1, 1, 1},
-    {1013, "Fernanda Almeida", "RH14", 2, 2, 2, 2, 1},
-    {1014, "Gabriel Silva", "PR15", 3, 3, 3, 3, 1},
-    {1015, "Helena Santos", "QC16", 1, 4, 4, 1, 1},
-    {1016, "Ana Oliveira", "LO17", 2, 1, 5, 2, 1},
-    {1017, "Bruno Souza", "AD18", 3, 2, 6, 3, 1},
-    {1018, "Carlos Rodrigues", "TI19", 1, 3, 7, 1, 1},
-    {1019, "Diana Ferreira", "RH20", 2, 4, 8, 2, 1},
-    {1020, "Eduardo Almeida", "PR21", 3, 1, 9, 3, 1},
-    {1021, "Fernanda Silva", "QC22", 1, 2, 10, 1, 1},
-    {1022, "Gabriel Santos", "LO23", 2, 3, 0, 2, 1},
-    {1023, "Helena Oliveira", "AD24", 3, 4, 1, 3, 1},
-    {1024, "Ana Souza", "TI25", 1, 1, 2, 1, 1},
-    {1025, "Bruno Rodrigues", "RH26", 2, 2, 3, 2, 1},
-    {1026, "Carlos Ferreira", "PR27", 3, 3, 4, 3, 1},
-    {1027, "Diana Almeida", "QC28", 1, 4, 5, 1, 1},
-    {1028, "Eduardo Silva", "LO29", 2, 1, 6, 2, 1},
-    {1029, "Fernanda Santos", "AD30", 3, 2, 7, 3, 1},
-    {1030, "Gabriel Oliveira", "TI31", 1, 3, 8, 1, 1},
-    {1031, "Helena Souza", "RH32", 2, 4, 9, 2, 1},
-    {1032, "Ana Rodrigues", "PR33", 3, 1, 10, 3, 1},
-    {1033, "Bruno Ferreira", "QC34", 1, 2, 0, 1, 1},
-    {1034, "Carlos Almeida", "LO35", 2, 3, 1, 2, 1},
-    {1035, "Diana Silva", "AD36", 3, 4, 2, 3, 1},
-    {1036, "Eduardo Santos", "TI37", 1, 1, 3, 1, 1},
-    {1037, "Fernanda Oliveira", "RH38", 2, 2, 4, 2, 1},
-    {1038, "Gabriel Souza", "PR39", 3, 3, 5, 3, 1},
-    {1039, "Helena Rodrigues", "QC40", 1, 4, 6, 1, 1},
-    {1040, "Ana Ferreira", "LO41", 2, 1, 7, 2, 1},
-    {1041, "Bruno Almeida", "AD42", 3, 2, 8, 3, 1},
-    {1042, "Carlos Silva", "TI43", 1, 3, 9, 1, 1},
-    {1043, "Diana Santos", "RH44", 2, 4, 10, 2, 1},
-    {1044, "Eduardo Oliveira", "PR45", 3, 1, 0, 3, 1},
-    {1045, "Fernanda Souza", "QC46", 1, 2, 1, 1, 1},
-    {1046, "Gabriel Rodrigues", "LO47", 2, 3, 2, 2, 1},
-    {1047, "Helena Ferreira", "AD48", 3, 4, 3, 3, 1},
-    {1048, "Ana Almeida", "TI49", 1, 1, 4, 1, 1},
-    {1049, "Bruno Silva", "RH50", 2, 2, 5, 2, 1}
-};
+    // comentar quando for testar
+    for (int i = 0; i < LEN_OP; i++) {
+        cad_op[i].id_operador = 1000 + i;
+        cad_op[i].registrado = 0;
+    }
 
     strcpy(cad_equip[0].id_equipamento, "A00");
     cad_equip[0].registrado = 0;
