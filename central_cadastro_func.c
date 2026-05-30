@@ -56,8 +56,8 @@ void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores,
 int main(){
     setlocale(LC_ALL, "portuguese");
 
-    // cadastro_operador cad_op[LEN_OP];
-    // cadastro_equipamento cad_equip[LEN_EQ];
+    cadastro_operador cad_op[LEN_OP];
+    cadastro_equipamento cad_equip[LEN_EQ];
     int opcao_selecionada;
     int erro, flag, final = 0;
     int id_op;
@@ -68,228 +68,37 @@ int main(){
     char alternativa;
 
     //comentar este for quando for testar
-    // for (int i = 0; i < LEN_OP; i++) {
-    //     cad_op[i].id_operador = 1000 + i;
-    //     cad_op[i].registrado = 0;
-    // }
-    cont_op = 50;
-    cadastro_operador cad_op[50] = {
-    {1000, "Ana Silva", "TI01", 1, 1, 0, 1, 1},
-    {1001, "Bruno Santos", "RH02", 2, 1, 1, 1, 1},
-    {1002, "Carlos Oliveira", "RH02", 2, 1, 1, 1, 1},
-    {1003, "Diana Souza", "QC04", 1, 4, 3, 1, 1},
-    {1004, "Eduardo Rodrigues", "LO05", 2, 1, 4, 2, 1},
-    {1005, "Fernanda Ferreira", "AD06", 3, 2, 5, 3, 1},
-    {1006, "Gabriel Almeida", "TI07", 1, 3, 6, 1, 0},
-    {1007, "Helena Silva", "RH08", 2, 4, 7, 2, 1},
-    {1008, "Ana Santos", "PR09", 3, 1, 8, 3, 1},
-    {1009, "Bruno Oliveira", "QC10", 1, 2, 9, 1, 1},
-    {1010, "Carlos Souza", "LO11", 2, 3, 10, 2, 1},
-    {1011, "Diana Rodrigues", "AD12", 3, 4, 0, 3, 1},
-    {1012, "Eduardo Ferreira", "TI13", 1, 1, 1, 1, 1},
-    {1013, "Fernanda Almeida", "RH14", 2, 2, 2, 2, 1},
-    {1014, "Gabriel Silva", "PR15", 3, 3, 3, 3, 1},
-    {1015, "Helena Santos", "QC16", 1, 4, 4, 1, 1},
-    {1016, "Ana Oliveira", "LO17", 2, 1, 5, 2, 1},
-    {1017, "Bruno Souza", "AD18", 3, 2, 6, 3, 1},
-    {1018, "Carlos Rodrigues", "TI19", 1, 3, 7, 1, 1},
-    {1019, "Diana Ferreira", "RH20", 2, 4, 8, 2, 1},
-    {1020, "Eduardo Almeida", "PR21", 3, 1, 9, 3, 1},
-    {1021, "Fernanda Silva", "QC22", 1, 2, 10, 1, 1},
-    {1022, "Gabriel Santos", "LO23", 2, 3, 0, 2, 1},
-    {1023, "Helena Oliveira", "AD24", 3, 4, 1, 3, 1},
-    {1024, "Ana Souza", "TI25", 1, 1, 2, 1, 1},
-    {1025, "Bruno Rodrigues", "RH26", 2, 2, 3, 2, 1},
-    {1026, "Carlos Ferreira", "PR27", 3, 3, 4, 3, 1},
-    {1027, "Diana Almeida", "QC28", 1, 4, 5, 1, 1},
-    {1028, "Eduardo Silva", "LO29", 2, 1, 6, 2, 1},
-    {1029, "Fernanda Santos", "AD30", 3, 2, 7, 3, 1},
-    {1030, "Gabriel Oliveira", "TI31", 1, 3, 8, 1, 1},
-    {1031, "Helena Souza", "RH32", 2, 4, 9, 2, 1},
-    {1032, "Ana Rodrigues", "PR33", 3, 1, 10, 3, 1},
-    {1033, "Bruno Ferreira", "QC34", 1, 2, 0, 1, 1},
-    {1034, "Carlos Almeida", "LO35", 2, 3, 1, 2, 1},
-    {1035, "Diana Silva", "AD36", 3, 4, 2, 3, 1},
-    {1036, "Eduardo Santos", "TI37", 1, 1, 3, 1, 1},
-    {1037, "Fernanda Oliveira", "RH38", 2, 2, 4, 2, 1},
-    {1038, "Gabriel Souza", "PR39", 3, 3, 5, 3, 1},
-    {1039, "Helena Rodrigues", "QC40", 1, 4, 6, 1, 1},
-    {1040, "Ana Ferreira", "LO41", 2, 1, 7, 2, 1},
-    {1041, "Bruno Almeida", "AD42", 3, 2, 8, 3, 1},
-    {1042, "Carlos Silva", "TI43", 1, 3, 9, 1, 1},
-    {1043, "Diana Santos", "RH44", 2, 4, 10, 2, 1},
-    {1044, "Eduardo Oliveira", "PR45", 3, 1, 0, 3, 1},
-    {1045, "Fernanda Souza", "QC46", 1, 2, 1, 1, 1},
-    {1046, "Gabriel Rodrigues", "LO47", 2, 3, 2, 2, 1},
-    {1047, "Helena Ferreira", "AD48", 3, 4, 3, 3, 1},
-    {1048, "Ana Almeida", "TI49", 1, 1, 4, 1, 1},
-    {1049, "Bruno Silva", "RH50", 2, 2, 5, 2, 1}
-};
+    for (int i = 0; i < LEN_OP; i++) {
+        cad_op[i].id_operador = 1000 + i;
+        cad_op[i].registrado = 0;
+    }
 
-cont_equip = 130;
-cadastro_equipamento cad_equip[150] = {
-    {"A00",1,1,1,0 ,"AA00",1},
-    {"B01",2,2,2,1 ,"AB01",1},
-    {"C02",3,3,3,2 ,"AC02",1},
-    {"D03",4,1,1,3 ,"AD03",1},
-    {"E04",1,2,2,4 ,"AE04",1},
-    {"F05",2,3,3,5 ,"AF05",1},
-    {"G06",3,1,1,6 ,"AG06",1},
-    {"H07",4,2,2,7 ,"AH07",1},
-    {"I08",1,3,3,8 ,"AI08",1},
-    {"J09",2,1,1,9 ,"AJ09",1},
-    {"K10",3,2,2,10,"AK10",1},
-    {"L11",4,3,3,11,"AL11",1},
-    {"M12",1,1,1,12,"AM12",1},
-    {"N13",2,2,2,13,"AN13",1},
-    {"O14",3,3,3,14,"AO14",1},
-    {"P15",4,1,1,15,"AP15",1},
-    {"Q16",1,2,2,16,"AQ16",1},
-    {"R17",2,3,3,17,"AR17",1},
-    {"S18",3,1,1,18,"AS18",1},
-    {"T19",4,2,2,19,"AT19",1},
-    {"U20",1,3,3,20,"AU20",1},
-    {"V21",2,1,1,21,"AV21",1},
-    {"W22",3,2,2,22,"AW22",1},
-    {"X23",4,3,3,23,"AX23",1},
-    {"Y24",1,1,1,24,"AY24",1},
-    {"Z25",2,2,2,25,"AZ25",1},
+    strcpy(cad_equip[0].id_equipamento, "A00");
+    cad_equip[0].registrado = 0;
+    cad_equip[0].idx_op = LEN_OP;
 
-    {"A26",3,3,3,26,"BA26",1},
-    {"B27",4,1,1,27,"BB27",1},
-    {"C28",1,2,2,28,"BC28",1},
-    {"D29",2,3,3,29,"BD29",1},
-    {"E30",3,1,1,30,"BE30",1},
-    {"F31",4,2,2,31,"BF31",1},
-    {"G32",1,3,3,32,"BG32",1},
-    {"H33",2,1,1,33,"BH33",1},
-    {"I34",3,2,2,34,"BI34",1},
-    {"J35",4,3,3,35,"BJ35",1},
-    {"K36",1,1,1,36,"BK36",1},
-    {"L37",2,2,2,37,"BL37",1},
-    {"M38",3,3,3,38,"BM38",1},
-    {"N39",4,1,1,39,"BN39",1},
-    {"O40",1,2,2,40,"BO40",1},
-    {"P41",2,3,3,41,"BP41",1},
-    {"Q42",3,1,1,42,"BQ42",1},
-    {"R43",4,2,2,43,"BR43",1},
-    {"S44",1,3,3,44,"BS44",1},
-    {"T45",2,1,1,45,"BT45",1},
-    {"U46",3,2,2,46,"BU46",1},
-    {"V47",4,3,3,47,"BV47",1},
-    {"W48",1,1,1,48,"BW48",1},
-    {"X49",2,2,2,49,"BX49",1},
+    for (int i = 1; i < LEN_EQ; i++) {
+        cad_equip[i].registrado = 0;
+        cad_equip[i].idx_op = LEN_OP;
+        strcpy(cad_equip[i].id_equipamento, cad_equip[i - 1].id_equipamento);
 
-    {"Y50",3,3,3,0 ,"BY50",1},
-    {"Z51",4,1,1,1 ,"BZ51",1},
-    {"A52",1,2,2,2 ,"CA52",1},
-    {"B53",2,3,3,3 ,"CB53",1},
-    {"C54",3,1,1,4 ,"CC54",1},
-    {"D55",4,2,2,5 ,"CD55",1},
-    {"E56",1,3,3,6 ,"CE56",1},
-    {"F57",2,1,1,7 ,"CF57",1},
-    {"G58",3,2,2,8 ,"CG58",1},
-    {"H59",4,3,3,9 ,"CH59",1},
-    {"I60",1,1,1,10,"CI60",1},
-    {"J61",2,2,2,11,"CJ61",1},
-    {"K62",3,3,3,12,"CK62",1},
-    {"L63",4,1,1,13,"CL63",1},
-    {"M64",1,2,2,14,"CM64",1},
-    {"N65",2,3,3,15,"CN65",1},
-    {"O66",3,1,1,16,"CO66",1},
-    {"P67",4,2,2,17,"CP67",1},
-    {"Q68",1,3,3,18,"CQ68",1},
-    {"R69",2,1,1,19,"CR69",1},
-    {"S70",3,2,2,20,"CS70",1},
-    {"T71",4,3,3,21,"CT71",1},
-    {"U72",1,1,1,22,"CU72",1},
-    {"V73",2,2,2,23,"CV73",1},
-    {"W74",3,3,3,24,"CW74",1},
-    {"X75",4,1,1,25,"CX75",1},
-    {"Y76",1,2,2,26,"CY76",1},
-    {"Z77",2,3,3,27,"CZ77",1},
-
-    {"A78",3,1,1,28,"DA78",1},
-    {"B79",4,2,2,29,"DB79",1},
-    {"C80",1,3,3,30,"DC80",1},
-    {"D81",2,1,1,31,"DD81",1},
-    {"E82",3,2,2,32,"DE82",1},
-    {"F83",4,3,3,33,"DF83",1},
-    {"G84",1,1,1,34,"DG84",1},
-    {"H85",2,2,2,35,"DH85",1},
-    {"I86",3,3,3,36,"DI86",1},
-    {"J87",4,1,1,37,"DJ87",1},
-    {"K88",1,2,2,38,"DK88",1},
-    {"L89",2,3,3,39,"DL89",1},
-    {"M90",3,1,1,40,"DM90",1},
-    {"N91",4,2,2,41,"DN91",1},
-    {"O92",1,3,3,42,"DO92",1},
-    {"P93",2,1,1,43,"DP93",1},
-    {"Q94",3,2,2,44,"DQ94",1},
-    {"R95",4,3,3,45,"DR95",1},
-    {"S96",1,1,1,46,"DS96",1},
-    {"T97",2,2,2,47,"DT97",1},
-    {"U98",3,3,3,48,"DU98",1},
-    {"V99",4,1,1,49,"DV99",1},
-
-    {"W00",1,2,2,0 ,"DW00",1},
-    {"X01",2,3,3,1 ,"DX01",1},
-    {"Y02",3,1,1,2 ,"DY02",1},
-    {"Z03",4,2,2,3 ,"DZ03",1},
-    {"A04",1,3,3,4 ,"EA04",1},
-    {"B05",2,1,1,5 ,"EB05",1},
-    {"C06",3,2,2,6 ,"EC06",1},
-    {"D07",4,3,3,7 ,"ED07",1},
-    {"E08",1,1,1,8 ,"EE08",1},
-    {"F09",2,2,2,9 ,"EF09",1},
-    {"G10",3,3,3,10,"EG10",1},
-    {"H11",4,1,1,11,"EH11",1},
-    {"I12",1,2,2,12,"EI12",1},
-    {"J13",2,3,3,13,"EJ13",1},
-    {"K14",3,1,1,14,"EK14",1},
-    {"L15",4,2,2,15,"EL15",1},
-    {"M16",1,3,3,16,"EM16",1},
-    {"N17",2,1,1,17,"EN17",1},
-    {"O18",3,2,2,18,"EO18",1},
-    {"P19",4,3,3,19,"EP19",1},
-    {"Q20",1,1,1,20,"EQ20",1},
-    {"R21",2,2,2,21,"ER21",1},
-    {"S22",3,3,3,22,"ES22",1},
-    {"T23",4,1,1,23,"ET23",1},
-    {"U24",1,2,2,24,"EU24",1},
-    {"V25",2,3,3,25,"EV25",1},
-    {"W26",3,1,1,26,"EW26",1},
-    {"X27",4,2,2,27,"EX27",1},
-    {"Y28",1,3,3,28,"EY28",1},
-    {"Z29",2,1,1,29,"EZ29",1}
-};
-
-    // strcpy(cad_equip[0].id_equipamento, "A00");
-    // cad_equip[0].registrado = 0;
-    // cad_equip[0].idx_op = LEN_OP;
-    //
-    // for (int i = 1; i < LEN_EQ; i++) {
-    //     cad_equip[i].registrado = 0;
-    //     cad_equip[i].idx_op = LEN_OP;
-    //     strcpy(cad_equip[i].id_equipamento, cad_equip[i - 1].id_equipamento);
-    //
-    //     for (int j = 2; j >= 0; j--) {
-    //         if (j > 0) {
-    //             if (cad_equip[i].id_equipamento[j] < '9') {
-    //                 cad_equip[i].id_equipamento[j]++;
-    //                 break;
-    //             } else {
-    //                 cad_equip[i].id_equipamento[j] = '0';
-    //             }
-    //         } else {
-    //             if (cad_equip[i].id_equipamento[j] < 'Z') {
-    //                 cad_equip[i].id_equipamento[j]++;
-    //             } else {
-    //                 cad_equip[i].id_equipamento[j] = 'A';
-    //             }
-    //         }
-    //     }
-    // }
+        for (int j = 2; j >= 0; j--) {
+            if (j > 0) {
+                if (cad_equip[i].id_equipamento[j] < '9') {
+                    cad_equip[i].id_equipamento[j]++;
+                    break;
+                } else {
+                    cad_equip[i].id_equipamento[j] = '0';
+                }
+            } else {
+                if (cad_equip[i].id_equipamento[j] < 'Z') {
+                    cad_equip[i].id_equipamento[j]++;
+                } else {
+                    cad_equip[i].id_equipamento[j] = 'A';
+                }
+            }
+        }
+    }
 
     while (final == 0) {
         system("cls");
