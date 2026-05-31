@@ -51,7 +51,6 @@ void print_nivel_op(int nivel, int tab);
 
 void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores);
 void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
-// void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
 void listar_equipamentos_por_setor(cadastro_operador cad_op[], cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
 void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]);
 void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
@@ -216,14 +215,14 @@ int main(){
                 receber_opcao(&opcao_selecionada, 1, 3);
                 cad_equip[idx].estado_equipamento = opcao_selecionada;
 
+                cad_equip[idx].idx_op = LEN_OP;
+
                 if (opcao_selecionada == 1) {
                     erro = mudar_operador(cad_op, &cad_equip[idx], 0, 1);
 
                     if (erro != 0) {
                         break;
                     }
-                } else {
-                    cad_equip[idx].idx_op = LEN_OP;
                 }
 
                 printf("\nSelecione o tipo de equipamento: \n\n"
@@ -425,7 +424,7 @@ int main(){
                     case 2:
                         system("cls");
                         if (cont_op == 0) {
-                            printf("Nenhum operador registrado!");
+                            printf("Nenhum operador registrado!\n");
                             esperar();
                             break;
                         }
@@ -763,10 +762,7 @@ int main(){
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
                         system("cls");
 
-                        printf("-------------------------------------------RELATORIO INTEGRADO DO SETOR %s-------------------------------------------\n", buffer_id);
-                        listar_operadores_por_setor(cad_op, LEN_OP, buffer_id);
-                        printf("\n");
-                        listar_equipamentos_por_setor(cad_op, cad_equip, LEN_EQ, buffer_id);
+                        relatorio_geral_setor(cad_op, LEN_OP, cad_equip, LEN_EQ, buffer_id);
                         break;
                     case 5:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
