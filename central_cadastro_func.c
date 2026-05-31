@@ -49,16 +49,15 @@ void print_chars(char c, int n);
 
 void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores);
 void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
-// void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
-void listar_equipamentos_por_setor(cadastro_operador cad_op[], cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
+void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
 void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]);
 void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
 
 int main(){
     setlocale(LC_ALL, "portuguese");
 
-    // cadastro_operador cad_op[LEN_OP];
-    // cadastro_equipamento cad_equip[LEN_EQ];
+    cadastro_operador cad_op[LEN_OP];
+    cadastro_equipamento cad_equip[LEN_EQ];
     int opcao_selecionada;
     int erro, flag, final = 0;
     int id_op;
@@ -69,96 +68,37 @@ int main(){
     char alternativa;
 
     //comentar este for quando for testar
-    // for (int i = 0; i < LEN_OP; i++) {
-    //     cad_op[i].id_operador = 1000 + i;
-    //     cad_op[i].registrado = 0;
-    // }
+    for (int i = 0; i < LEN_OP; i++) {
+        cad_op[i].id_operador = 1000 + i;
+        cad_op[i].registrado = 0;
+    }
 
-    cont_op = 25;
-cadastro_operador cad_op[50] = {
-    {1000, "Ana Silva", "AB01", 1, 1, 0, 1, 1},
-    {1001, "Bruno Santos", "AB01", 2, 1, 1, 1, 1},
-    {1002, "Carlos Oliveira", "AB01", 2, 1, 1, 1, 1},
-    {1003, "Diana Souza", "AB01", 1, 4, 3, 1, 1},
-    {1004, "Eduardo Rodriguesaa", "AB01", 2, 1, 4, 2, 1},
-    {1005, "Fernanda Ferreira", "AB01", 3, 2, 5, 3, 1},
-    {1006, "Gabriel Almeida", "AB01", 1, 3, 6, 1, 0},
-    {1007, "Helena Silva", "AB01", 2, 4, 7, 2, 1},
-    {1008, "Ana Santos", "AB01", 3, 1, 8, 3, 1},
-    {1009, "Bruno Oliveira", "AB01", 1, 2, 9, 1, 1},
-    {1010, "Carlos Souza", "AB01", 2, 3, 10, 2, 1},
-    {1011, "Diana Rodrigues", "AB01", 3, 4, 0, 3, 1},
-    {1012, "Eduardo Ferreira", "AB01", 1, 1, 1, 1, 1},
-    {1013, "Fernanda Almeida", "AB01", 2, 2, 2, 2, 1},
-    {1014, "Gabriel Silva", "AB01", 3, 3, 3, 3, 1},
-    {1015, "Helena Santos", "AB01", 1, 4, 4, 1, 1},
-    {1016, "Ana Oliveira", "AB01", 2, 1, 5, 2, 1},
-    {1017, "Bruno Souza", "AB01", 3, 2, 6, 3, 1},
-    {1018, "Carlos Rodrigues", "AB01", 1, 3, 7, 1, 1},
-    {1019, "Diana Ferreira", "AB01", 2, 4, 8, 2, 1},
-    {1020, "Eduardo Almeida", "AB01", 3, 1, 9, 3, 1},
-    {1021, "Fernanda Silva", "AB01", 1, 2, 10, 1, 1},
-    {1022, "Gabriel Santos", "AB01", 2, 3, 0, 2, 1},
-    {1023, "Helena Oliveira", "AB01", 3, 4, 1, 3, 1},
-    {1024, "Ana Souza", "AB01", 1, 1, 2, 1, 1},
-};
+    strcpy(cad_equip[0].id_equipamento, "A00");
+    cad_equip[0].registrado = 0;
+    cad_equip[0].idx_op = LEN_OP;
 
-    cont_equip = 26;
-cadastro_equipamento cad_equip[150] = {
-    {"A00",1,1,1,0 ,"AB01",1},
-    {"B01",2,2,2,1 ,"AB01",1},
-    {"C02",3,3,3,2 ,"AB01",1},
-    {"D03",4,1,1,3 ,"AB01",1},
-    {"E04",1,2,2,4 ,"AB01",1},
-    {"F05",2,3,3,5 ,"AB01",1},
-    {"G06",3,1,1,6 ,"AB01",1},
-    {"H07",4,2,2,7 ,"AB01",1},
-    {"I08",1,3,3,8 ,"AB01",1},
-    {"J09",2,1,1,9 ,"AB01",1},
-    {"K10",3,2,2,10,"AB01",1},
-    {"L11",4,3,3,11,"AB01",1},
-    {"M12",1,1,1,12,"AB01",1},
-    {"N13",2,2,2,13,"AB01",1},
-    {"O14",3,3,3,14,"AB01",1},
-    {"P15",4,1,1,15,"AB01",1},
-    {"Q16",1,2,2,16,"AB01",1},
-    {"R17",2,3,3,17,"AB01",1},
-    {"S18",3,1,1,50,"AB01",1},
-    {"T19",4,2,2,19,"AB01",1},
-    {"U20",1,3,3,20,"AB01",1},
-    {"V21",2,1,1,21,"AB01",1},
-    {"W22",3,2,2,22,"AB01",1},
-    {"X23",4,3,3,23,"AB01",1},
-    {"Y24",1,1,1,50,"AB01",1},
-    {"Z25",2,2,2,50,"AB01",1},
-};
+    for (int i = 1; i < LEN_EQ; i++) {
+        cad_equip[i].registrado = 0;
+        cad_equip[i].idx_op = LEN_OP;
+        strcpy(cad_equip[i].id_equipamento, cad_equip[i - 1].id_equipamento);
 
-    // strcpy(cad_equip[0].id_equipamento, "A00");
-    // cad_equip[0].registrado = 0;
-    // cad_equip[0].idx_op = LEN_OP;
-
-    // for (int i = 1; i < LEN_EQ; i++) {
-    //     cad_equip[i].registrado = 0;
-    //     cad_equip[i].idx_op = LEN_OP;
-    //     strcpy(cad_equip[i].id_equipamento, cad_equip[i - 1].id_equipamento);
-    //
-    //     for (int j = 2; j >= 0; j--) {
-    //         if (j > 0) {
-    //             if (cad_equip[i].id_equipamento[j] < '9') {
-    //                 cad_equip[i].id_equipamento[j]++;
-    //                 break;
-    //             } else {
-    //                 cad_equip[i].id_equipamento[j] = '0';
-    //             }
-    //         } else {
-    //             if (cad_equip[i].id_equipamento[j] < 'Z') {
-    //                 cad_equip[i].id_equipamento[j]++;
-    //             } else {
-    //                 cad_equip[i].id_equipamento[j] = 'A';
-    //             }
-    //         }
-    //     }
-    // }
+        for (int j = 2; j >= 0; j--) {
+            if (j > 0) {
+                if (cad_equip[i].id_equipamento[j] < '9') {
+                    cad_equip[i].id_equipamento[j]++;
+                    break;
+                } else {
+                    cad_equip[i].id_equipamento[j] = '0';
+                }
+            } else {
+                if (cad_equip[i].id_equipamento[j] < 'Z') {
+                    cad_equip[i].id_equipamento[j]++;
+                } else {
+                    cad_equip[i].id_equipamento[j] = 'A';
+                }
+            }
+        }
+    }
 
     while (final == 0) {
         system("cls");
@@ -761,27 +701,19 @@ cadastro_equipamento cad_equip[150] = {
 
                 switch(opcao_selecionada) {
                     case 1:
-                        system("cls");
                         listar_todos_operadores(cad_op, LEN_OP);
                         break;
                     case 2:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
-                        system("cls");
                         listar_operadores_por_setor(cad_op, LEN_OP, buffer_id);
                         break;
                     case 3:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
-                        system("cls");
-                        listar_equipamentos_por_setor(cad_op, cad_equip, LEN_EQ, buffer_id);
+                        listar_equipamentos_por_setor(cad_equip, LEN_EQ, buffer_id);
                         break;
                     case 4:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
-                        system("cls");
-
-                        printf("-------------------------------------------RELATORIO INTEGRADO DO SETOR %s-------------------------------------------\n", buffer_id);
-                        listar_operadores_por_setor(cad_op, LEN_OP, buffer_id);
-                        printf("\n");
-                        listar_equipamentos_por_setor(cad_op, cad_equip, LEN_EQ, buffer_id);
+                        relatorio_geral_setor(cad_op, LEN_OP, cad_equip, LEN_EQ, buffer_id);
                         break;
                     case 5:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
@@ -1080,6 +1012,7 @@ void print_chars(char c, int n) {
 
 void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores) {
     int encontrou = 0, len = maior_nome(cad_op);
+    system("cls");
 
     for(int i = 0; i < total_operadores; i++) {
         if (cad_op[i].registrado == 1) {
@@ -1124,6 +1057,7 @@ void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores) {
 void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
     int encontrou = 0, len = maior_nome(cad_op);
 
+    system("cls");
     for(int i = 0; i < total_operadores; i++) {
         if (cad_op[i].registrado == 1 && strcmp(cad_op[i].setor_operador, setorBusca) == 0) {
             if (encontrou == 0) {
@@ -1161,49 +1095,82 @@ void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadore
     }
 }
 
-void listar_equipamentos_por_setor(cadastro_operador cad_op[], cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
-    int encontrou = 0, len = maior_nome(cad_op);
+void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
+    int encontrou = 0;
 
+    system("cls");
     for(int i = 0; i < total_equipamentos; i++) {
         if(cad_equip[i].registrado == 1 && strcmp(cad_equip[i].setor_associado, setorBusca) == 0) {
             if (encontrou == 0) {
-                print_chars('-', (len + 38) / 2);
-                printf("EQUIPAMENTOS DO SETOR %s", setorBusca);
-                print_chars('-', (len + 38) - ((len + 38) / 2));
+                printf("\n-----------------EQUIPAMENTOS DO SETOR %s------------------\n\n", setorBusca);
 
-                printf("\n\n+-----+-------------------+");
-                print_chars('-', len + 2);
-                printf("+------------+--------------------+\n");
-
-                printf("| %-3s | %-17s | %-*s | %-10s | %s |\n", "ID", "Tipo", len, "Operador", "Prioridade", "Estado Operacional");
-
-                printf("+-----+-------------------+");
-                print_chars('-', len + 2);
-                printf("+------------+--------------------+\n");
+                printf("+-----+-------------------+------------+--------------------+\n");
+                printf("| %-3s | %-17s | %-10s | %s |\n", "ID", "Tipo", "Prioridade", "Estado Operacional");
+                printf("+-----+-------------------+------------+--------------------+\n");
                 encontrou = 1;
             }
             printf("| %s | ", cad_equip[i].id_equipamento);
             print_tipo_equip(cad_equip[i].tipo_equipamento);
-
-            if (cad_equip[i].idx_op == 50) {
-                printf(" | %-*s | ", len, "-");
-            } else {
-                printf(" | %-*s | ", len, cad_op[cad_equip[i].idx_op].nome_operador);
-            }
-
+            printf(" | ");
             print_prioridade_equip(cad_equip[i].nivel_prioridade_equipamento);
             printf(" | ");
             print_estado_equip(cad_equip[i].estado_equipamento);
             printf(" |\n");
         }
     }
-    printf("+-----+-------------------+");
-    print_chars('-', len + 2);
-    printf("+------------+--------------------+\n");
+    printf("+-----+-------------------+------------+--------------------+\n");
 
     if (!encontrou) {
         printf("Nenhum equipamento encontrado neste setor.\n");
     }
+}
+
+void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]) {
+    int len = maior_nome(cad_op);
+
+    system("cls");
+
+    printf("\n-------------------------------------------RELATORIO INTEGRADO DO SETOR %s-------------------------------------------\n\n", setorBusca);
+
+    print_chars('-', (len - 8) / 2);
+    printf("OPERADORES NO SETOR");
+    print_chars('-', ((len - 8) - (len - 8) / 2));
+
+    printf("\n+------+");
+    print_chars('-', len + 2);
+    printf("+\n");
+
+    printf("| %-4s | %-*s |\n", "ID", len, "Nome");
+
+    printf("+------+");
+    print_chars('-', len + 2);
+    printf("+\n");
+
+    for(int i = 0; i < total_ops; i++) {
+        if (cad_op[i].registrado == 1 && strcmp(cad_op[i].setor_operador, setorBusca) == 0) {
+            printf("| %d | %-*s |\n", cad_op[i].id_operador, len, cad_op[i].nome_operador);
+        }
+    }
+
+    printf("+------+");
+    print_chars('-', len + 2);
+    printf("+\n");
+
+    printf("\n---EQUIPAMENTOS NO SETOR---\n");
+
+    printf("+-----+-------------------+\n");
+    printf("| %-3s | %-17s |\n", "ID", "Tipo");
+    printf("+-----+-------------------+\n");
+
+    for(int i = 0; i < total_eq; i++) {
+        if(cad_eq[i].registrado == 1 && strcmp(cad_eq[i].setor_associado, setorBusca) == 0) {
+            printf("| %s | ", cad_eq[i].id_equipamento);
+            print_tipo_equip(cad_eq[i].tipo_equipamento);
+            printf(" |\n");
+        }
+    }
+
+    printf("+-----+-------------------+\n");
 }
 
 void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]) {
