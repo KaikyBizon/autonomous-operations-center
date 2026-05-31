@@ -51,7 +51,7 @@ void print_nivel_op(int nivel, int tab);
 
 void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores);
 void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
-void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
+void listar_equipamentos_por_setor(cadastro_operador cad_op[], cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]);
 void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_equipamento cad_eq[], int total_eq, char setorBusca[]);
 void operador_mais_ativo_setor(cadastro_operador cad_op[], int total_operadores, char setorBusca[]);
 
@@ -424,7 +424,7 @@ int main(){
                     case 2:
                         system("cls");
                         if (cont_op == 0) {
-                            printf("Nenhum operador registrado!");
+                            printf("Nenhum operador registrado!\n");
                             esperar();
                             break;
                         }
@@ -753,7 +753,7 @@ int main(){
                         break;
                     case 3:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
-                        listar_equipamentos_por_setor(cad_equip, LEN_EQ, buffer_id);
+                        listar_equipamentos_por_setor(cad_op, cad_equip, LEN_EQ, buffer_id);
                         break;
                     case 4:
                         verificar_busca_id("setor para busca", "AA99", buffer_id, 4, 2);
@@ -1085,9 +1085,8 @@ void listar_todos_operadores(cadastro_operador cad_op[], int total_operadores) {
                 print_chars('-', (len + 43) / 2);
                 printf("RELATÓRIO - TODOS OS OPERADORES");
                 print_chars('-', (len + 43) - ((len + 43) / 2));
-                printf("\n\n");
 
-                printf("+------+");
+                printf("\n\n+------+");
                 print_chars('-', len + 2);
                 printf("+-------+-----------+---------------+-----------+--------------+\n");
                 
@@ -1129,9 +1128,8 @@ void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadore
                 print_chars('-', (len - 1) / 2);
                 printf("OPERADORES DO SETOR %s", setorBusca);
                 print_chars('-', (len - 1) - (len - 1) / 2);
-                printf("\n\n");
 
-                printf("+------+");
+                printf("\n\n+------+");
                 print_chars('-', len + 2);
                 printf("+-----------+\n");
 
@@ -1159,33 +1157,50 @@ void listar_operadores_por_setor(cadastro_operador cad_op[], int total_operadore
     }
 }
 
-void listar_equipamentos_por_setor(cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
-    int encontrou = 0;
+void listar_equipamentos_por_setor(cadastro_operador cad_op[], cadastro_equipamento cad_equip[], int total_equipamentos, char setorBusca[]) {
+    int encontrou = 0, len = maior_nome(cad_op);
 
     system("cls");
     for(int i = 0; i < total_equipamentos; i++) {
         if(cad_equip[i].registrado == 1 && strcmp(cad_equip[i].setor_associado, setorBusca) == 0) {
             if (encontrou == 0) {
-                printf("\n-----------------EQUIPAMENTOS DO SETOR %s------------------\n\n", setorBusca);
+                print_chars('-', (len + 38) / 2);
+                printf("EQUIPAMENTOS DO SETOR %s", setorBusca);
+                print_chars('-', (len + 38) - ((len + 38) / 2));
 
-                printf("+-----+-------------------+------------+--------------------+\n");
-                printf("| %-3s | %-17s | %-10s | %s |\n", "ID", "Tipo", "Prioridade", "Estado Operacional");
-                printf("+-----+-------------------+------------+--------------------+\n");
+                printf("\n\n+-----+-------------------+");
+                print_chars('-', len + 2);
+                printf("+------------+--------------------+\n");
+
+                printf("| %-3s | %-17s | %-*s | %-10s | %s |\n", "ID", "Tipo", len, "Operador", "Prioridade", "Estado Operacional");
+
+                printf("+-----+-------------------+");
+                print_chars('-', len + 2);
+                printf("+------------+--------------------+\n");
                 encontrou = 1;
             }
             printf("| %s | ", cad_equip[i].id_equipamento);
             print_tipo_equip(cad_equip[i].tipo_equipamento, 1);
-            printf(" | ");
+
+            if (cad_equip[i].idx_op == 50) {
+                printf(" | %-*s | ", len, "-");
+            } else {
+                printf(" | %-*s | ", len, cad_op[cad_equip[i].idx_op].nome_operador);
+            }
+
             print_prioridade_equip(cad_equip[i].nivel_prioridade_equipamento, 1);
             printf(" | ");
             print_estado_equip(cad_equip[i].estado_equipamento, 1);
             printf(" |\n");
         }
     }
-    printf("+-----+-------------------+------------+--------------------+\n");
 
     if (!encontrou) {
         printf("Nenhum equipamento encontrado neste setor.\n");
+    } else {
+        printf("+-----+-------------------+");
+        print_chars('-', len + 2);
+        printf("+------------+--------------------+\n");
     }
 }
 
@@ -1226,8 +1241,8 @@ void relatorio_geral_setor(cadastro_operador cad_op[], int total_ops, cadastro_e
     printf("| %-3s | %-17s |\n", "ID", "Tipo");
     printf("+-----+-------------------+\n");
 
-    for(int i = 0; i < total_eq; i++) {
-        if(cad_eq[i].registrado == 1 && strcmp(cad_eq[i].setor_associado, setorBusca) == 0) {
+    for (int i = 0; i < total_eq; i++) {
+        if (cad_eq[i].registrado == 1 && strcmp(cad_eq[i].setor_associado, setorBusca) == 0) {
             printf("| %s | ", cad_eq[i].id_equipamento);
             print_tipo_equip(cad_eq[i].tipo_equipamento, 1);
             printf(" |\n");
